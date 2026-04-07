@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gloria Aguedu – AI Trainer Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@400;500&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --ink: #0f0f0f;
+    --ink-muted: #555;
+    --ink-faint: #999;
+    --bg: #faf9f6;
+    --bg-card: #ffffff;
+    --accent: #1a472a;
+    --accent-light: #e8f4ec;
+    --accent-mid: #2d6a3f;
+    --bad: #7a1515;
+    --bad-bg: #fff5f5;
+    --good: #14532d;
+    --good-bg: #f0fdf4;
+    --border: #e2dfd8;
+    --radius: 12px;
+    --tag-bg: #f0ede8;
+  }
+
+  body {
+    font-family: 'Outfit', sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.6;
+    min-height: 100vh;
+  }
+
+  /* NAV */
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(250,249,246,0.92);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 2rem;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 58px;
+  }
+  .nav-logo {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.1rem;
+    color: var(--ink);
+    letter-spacing: -0.02em;
+  }
+  .nav-links { display: flex; gap: 1.5rem; }
+  .nav-links a {
+    font-size: 0.82rem;
+    font-weight: 500;
+    color: var(--ink-muted);
+    text-decoration: none;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--accent); }
+
+  /* HERO */
+  .hero {
+    padding: 5rem 2rem 4rem;
+    max-width: 900px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 3rem;
+    align-items: center;
+  }
+  .hero-eyebrow {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent-mid);
+    margin-bottom: 1rem;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .hero-eyebrow::before {
+    content: '';
+    display: inline-block;
+    width: 24px; height: 2px;
+    background: var(--accent-mid);
+  }
+  .hero h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(2.4rem, 5vw, 3.6rem);
+    line-height: 1.12;
+    letter-spacing: -0.03em;
+    color: var(--ink);
+    margin-bottom: 1.2rem;
+  }
+  .hero h1 em {
+    font-style: italic;
+    color: var(--accent);
+  }
+  .hero-desc {
+    font-size: 1.05rem;
+    color: var(--ink-muted);
+    max-width: 480px;
+    line-height: 1.75;
+    margin-bottom: 2rem;
+  }
+  .hero-cta {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--ink);
+    color: #fff;
+    padding: 0.7rem 1.4rem;
+    border-radius: 100px;
+    font-size: 0.88rem;
+    font-weight: 500;
+    text-decoration: none;
+    transition: background 0.2s, transform 0.2s;
+  }
+  .hero-cta:hover { background: var(--accent); transform: translateY(-1px); }
+  .hero-badge {
+    background: var(--accent-light);
+    border: 1px solid #c3dfc9;
+    border-radius: 100px;
+    padding: 0.35rem 0.85rem;
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: var(--accent);
+    margin-left: 0.5rem;
+  }
+  .hero-avatar {
+    width: 160px; height: 160px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--accent-light), #c3dfc9);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'DM Serif Display', serif;
+    font-size: 3.2rem;
+    color: var(--accent);
+    flex-shrink: 0;
+    border: 3px solid var(--bg-card);
+    box-shadow: 0 0 0 1px var(--border);
+  }
+
+  /* SECTIONS */
+  section {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 3rem 2rem;
+    border-top: 1px solid var(--border);
+  }
+  .section-header {
+    display: flex; align-items: baseline; gap: 1rem;
+    margin-bottom: 2rem;
+  }
+  .section-label {
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+  }
+  .section-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.7rem;
+    letter-spacing: -0.02em;
+  }
+
+  /* SKILLS GRID */
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem;
+  }
+  .skill-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.25rem 1.4rem;
+  }
+  .skill-icon {
+    width: 36px; height: 36px;
+    background: var(--accent-light);
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.1rem;
+    margin-bottom: 0.75rem;
+  }
+  .skill-name {
+    font-size: 0.9rem;
+    font-weight: 600;
+    margin-bottom: 0.3rem;
+  }
+  .skill-desc {
+    font-size: 0.78rem;
+    color: var(--ink-muted);
+    line-height: 1.5;
+  }
+
+  /* BEFORE/AFTER CARDS */
+  .ba-grid { display: flex; flex-direction: column; gap: 2.5rem; }
+
+  .ba-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+  }
+  .ba-card-header {
+    padding: 1.25rem 1.6rem;
+    border-bottom: 1px solid var(--border);
+    display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem;
+  }
+  .ba-category {
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    margin-bottom: 0.3rem;
+  }
+  .ba-title {
+    font-size: 1.05rem;
+    font-weight: 600;
+  }
+  .ba-skills-used {
+    display: flex; flex-wrap: wrap; gap: 0.4rem;
+    flex-shrink: 0;
+  }
+  .tag {
+    background: var(--tag-bg);
+    color: var(--ink-muted);
+    font-size: 0.7rem;
+    font-weight: 500;
+    padding: 0.2rem 0.6rem;
+    border-radius: 100px;
+    white-space: nowrap;
+  }
+  .tag.green {
+    background: var(--accent-light);
+    color: var(--accent);
+  }
+
+  .ba-cols {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  @media (max-width: 640px) {
+    .ba-cols { grid-template-columns: 1fr; }
+    .hero { grid-template-columns: 1fr; }
+    .hero-avatar { display: none; }
+    .nav-links { display: none; }
+  }
+
+  .ba-col {
+    padding: 1.4rem 1.6rem;
+  }
+  .ba-col + .ba-col {
+    border-left: 1px solid var(--border);
+  }
+  .ba-col-label {
+    display: flex; align-items: center; gap: 8px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+  }
+  .col-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+  .dot-bad { background: #e04444; }
+  .dot-good { background: #22c55e; }
+  .label-bad { color: var(--bad); }
+  .label-good { color: var(--good); }
+
+  .ba-text {
+    font-size: 0.9rem;
+    line-height: 1.72;
+    color: var(--ink);
+    background: transparent;
+    padding: 1rem;
+    border-radius: 8px;
+    border: 1px solid transparent;
+  }
+  .ba-text.bad {
+    background: var(--bad-bg);
+    border-color: #fecaca;
+    color: #5a1010;
+  }
+  .ba-text.good {
+    background: var(--good-bg);
+    border-color: #bbf7d0;
+    color: #15421f;
+  }
+
+  .ba-annotations {
+    padding: 1rem 1.6rem 1.4rem;
+    border-top: 1px solid var(--border);
+    display: flex; flex-wrap: wrap; gap: 0.5rem;
+  }
+  .annotation {
+    font-size: 0.75rem;
+    padding: 0.25rem 0.7rem;
+    border-radius: 100px;
+    font-weight: 500;
+  }
+  .ann-fixed { background: #ffe4e6; color: #9f1239; }
+  .ann-added { background: #dcfce7; color: #166534; }
+  .ann-improved { background: #fef9c3; color: #854d0e; }
+
+  /* APPROACH */
+  .approach-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+  }
+  @media (max-width: 680px) {
+    .approach-grid { grid-template-columns: 1fr; }
+  }
+  .approach-card {
+    padding: 1.4rem;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+  }
+  .approach-num {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.75rem;
+    color: var(--ink-faint);
+    margin-bottom: 0.6rem;
+  }
+  .approach-title {
+    font-weight: 600;
+    font-size: 0.95rem;
+    margin-bottom: 0.4rem;
+  }
+  .approach-desc {
+    font-size: 0.8rem;
+    color: var(--ink-muted);
+    line-height: 1.55;
+  }
+
+  /* ABOUT */
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+  }
+  @media (max-width: 600px) { .about-grid { grid-template-columns: 1fr; } }
+  .about-text {
+    font-size: 1rem;
+    color: var(--ink-muted);
+    line-height: 1.8;
+  }
+  .about-text strong { color: var(--ink); }
+  .about-stats {
+    display: flex; flex-direction: column; gap: 1rem;
+  }
+  .stat-row {
+    padding: 1rem 1.2rem;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    display: flex; align-items: center; gap: 1rem;
+  }
+  .stat-val {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.8rem;
+    color: var(--accent);
+    min-width: 60px;
+  }
+  .stat-label {
+    font-size: 0.85rem;
+    color: var(--ink-muted);
+  }
+
+  /* FOOTER */
+  footer {
+    text-align: center;
+    padding: 2.5rem 2rem;
+    border-top: 1px solid var(--border);
+    font-size: 0.82rem;
+    color: var(--ink-faint);
+  }
+  footer a { color: var(--accent); text-decoration: none; }
+
+  /* TABS */
+  .tabs { display: flex; gap: 0.5rem; margin-bottom: 2rem; }
+  .tab-btn {
+    padding: 0.45rem 1rem;
+    border-radius: 100px;
+    font-size: 0.82rem;
+    font-weight: 500;
+    cursor: pointer;
+    border: 1px solid var(--border);
+    background: transparent;
+    color: var(--ink-muted);
+    transition: all 0.15s;
+  }
+  .tab-btn.active {
+    background: var(--ink);
+    color: #fff;
+    border-color: var(--ink);
+  }
+  .ba-panel { display: none; }
+  .ba-panel.active { display: flex; flex-direction: column; gap: 2.5rem; }
+</style>
+</head>
+<body>
+
+<nav>
+  <span class="nav-logo">Gloria A.</span>
+  <div class="nav-links">
+    <a href="#work">Work Samples</a>
+    <a href="#skills">Skills</a>
+    <a href="#approach">Approach</a>
+    <a href="#about">About</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div>
+    <div class="hero-eyebrow">AI Training Portfolio</div>
+    <h1>Shaping how AI <em>thinks</em> and writes.</h1>
+    <p class="hero-desc">
+      I evaluate, rewrite, and improve AI-generated responses — making them accurate, logically sound, and genuinely useful. Background in Microbiology, full-stack development, and content quality.
+    </p>
+    <div>
+      <a href="mailto:uchechukwugloria44@gmail.com" class="hero-cta">
+        Contact Me ↗
+      </a>
+      <span class="hero-badge">C1/C2 English</span>
+    </div>
+  </div>
+  <div class="hero-avatar">GA</div>
+</div>
+
+<!-- WORK SAMPLES -->
+<section id="work">
+  <div class="section-header">
+    <span class="section-label">01</span>
+    <h2 class="section-title">Before &amp; After: AI Response Rewrites</h2>
+  </div>
+
+  <div class="tabs">
+    <button class="tab-btn active" onclick="showTab('science')">Science Q&amp;A</button>
+    <button class="tab-btn" onclick="showTab('logic')">Logical Reasoning</button>
+    <button class="tab-btn" onclick="showTab('coding')">Code Explanation</button>
+  </div>
+
+  <!-- PANEL 1: Science -->
+  <div class="ba-panel active" id="panel-science">
+    <div class="ba-card">
+      <div class="ba-card-header">
+        <div>
+          <div class="ba-category">Biology / Factual Accuracy</div>
+          <div class="ba-title">Prompt: "How does mRNA vaccination work?"</div>
+        </div>
+        <div class="ba-skills-used">
+          <span class="tag">Fact-checking</span>
+          <span class="tag">Clarity</span>
+          <span class="tag">Accuracy</span>
+        </div>
+      </div>
+      <div class="ba-cols">
+        <div class="ba-col">
+          <div class="ba-col-label"><span class="col-dot dot-bad"></span><span class="label-bad">Original AI output</span></div>
+          <div class="ba-text bad">
+            mRNA vaccines inject a weakened form of the virus into your body so your immune system can fight it. The mRNA enters your cells and changes your DNA to produce antibodies. This is why some people are worried about long-term effects on their genetic code. Your body then remembers how to fight the virus later.
+          </div>
+        </div>
+        <div class="ba-col">
+          <div class="ba-col-label"><span class="col-dot dot-good"></span><span class="label-good">Rewritten by Gloria</span></div>
+          <div class="ba-text good">
+            mRNA vaccines work by delivering genetic instructions — not a live virus — into your cells. Your cells read these instructions and temporarily produce a harmless spike protein. Your immune system recognises this as foreign, mounts a response, and builds memory cells. Crucially, mRNA never enters the cell nucleus and cannot alter DNA. If you later encounter the real virus, your immune system is primed to respond quickly.
+          </div>
+        </div>
+      </div>
+      <div class="ba-annotations">
+        <span class="annotation ann-fixed">Fixed: "weakened virus" misconception</span>
+        <span class="annotation ann-fixed">Fixed: "changes DNA" — factually false</span>
+        <span class="annotation ann-added">Added: mRNA/nucleus distinction</span>
+        <span class="annotation ann-improved">Improved: logical step-by-step flow</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- PANEL 2: Logic -->
+  <div class="ba-panel" id="panel-logic">
+    <div class="ba-card">
+      <div class="ba-card-header">
+        <div>
+          <div class="ba-category">Reasoning / Logical Consistency</div>
+          <div class="ba-title">Prompt: "Is it always wrong to lie?"</div>
+        </div>
+        <div class="ba-skills-used">
+          <span class="tag">Nuance</span>
+          <span class="tag">Reasoning</span>
+          <span class="tag">Balance</span>
+        </div>
+      </div>
+      <div class="ba-cols">
+        <div class="ba-col">
+          <div class="ba-col-label"><span class="col-dot dot-bad"></span><span class="label-bad">Original AI output</span></div>
+          <div class="ba-text bad">
+            Yes, lying is always wrong. Every major religion and ethical system says honesty is important. If everyone lied, society would collapse because trust is the foundation of communication. Therefore, lying is always morally wrong no matter what.
+          </div>
+        </div>
+        <div class="ba-col">
+          <div class="ba-col-label"><span class="col-dot dot-good"></span><span class="label-good">Rewritten by Gloria</span></div>
+          <div class="ba-text good">
+            Most ethical traditions value honesty, but whether lying is always wrong depends on the moral framework you apply. Deontological ethics (like Kant's) holds that lying is categorically wrong, even to protect someone. Consequentialist views, however, weigh outcomes — lying to protect an innocent person from harm may be morally justified. Real-world cases, like hiding people during wartime, show that rigid rules can conflict with compassion. A nuanced answer acknowledges the tension rather than collapsing it into an absolute.
+          </div>
+        </div>
+      </div>
+      <div class="ba-annotations">
+        <span class="annotation ann-fixed">Fixed: unsupported absolute claim</span>
+        <span class="annotation ann-added">Added: named ethical frameworks (Kant, consequentialism)</span>
+        <span class="annotation ann-added">Added: concrete counterexample</span>
+        <span class="annotation ann-improved">Improved: honest acknowledgement of complexity</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- PANEL 3: Coding -->
+  <div class="ba-panel" id="panel-coding">
+    <div class="ba-card">
+      <div class="ba-card-header">
+        <div>
+          <div class="ba-category">Technical Writing / Code Explanation</div>
+          <div class="ba-title">Prompt: "Explain what a REST API is to a beginner."</div>
+        </div>
+        <div class="ba-skills-used">
+          <span class="tag">Technical clarity</span>
+          <span class="tag">Analogy</span>
+          <span class="tag">Beginner-friendly</span>
+        </div>
+      </div>
+      <div class="ba-cols">
+        <div class="ba-col">
+          <div class="ba-col-label"><span class="col-dot dot-bad"></span><span class="label-bad">Original AI output</span></div>
+          <div class="ba-text bad">
+            REST API stands for Representational State Transfer Application Programming Interface. It is a type of software architectural style that defines a set of constraints for creating web services. REST APIs use HTTP requests to perform CRUD operations which are Create, Read, Update, and Delete. They are stateless and use JSON or XML formats.
+          </div>
+        </div>
+        <div class="ba-col">
+          <div class="ba-col-label"><span class="col-dot dot-good"></span><span class="label-good">Rewritten by Gloria</span></div>
+          <div class="ba-text good">
+            Think of a REST API like a waiter at a restaurant. You (the app) don't go into the kitchen yourself — you tell the waiter (the API) what you want, and they bring it back from the kitchen (the server). You communicate using simple, standard requests: "Get me the menu" (GET), "Add this to my order" (POST), or "Remove that item" (DELETE). REST APIs work the same way — apps use these standard commands to exchange data with a server, usually in a format called JSON. No jargon required to get started.
+          </div>
+        </div>
+      </div>
+      <div class="ba-annotations">
+        <span class="annotation ann-fixed">Removed: jargon-dense opening sentence</span>
+        <span class="annotation ann-added">Added: restaurant analogy for intuition</span>
+        <span class="annotation ann-improved">Improved: tone matched to beginner audience</span>
+        <span class="annotation ann-improved">Improved: CRUD explained through example, not acronym</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-header">
+    <span class="section-label">02</span>
+    <h2 class="section-title">Core competencies</h2>
+  </div>
+  <div class="skills-grid">
+    <div class="skill-card">
+      <div class="skill-icon">✍️</div>
+      <div class="skill-name">Advanced English Writing</div>
+      <div class="skill-desc">C1/C2 proficiency. Clear, precise, structured prose across technical and general topics.</div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">🔍</div>
+      <div class="skill-name">Fact-Checking &amp; Research</div>
+      <div class="skill-desc">Scientific background in Microbiology. Strong instinct for spotting false premises and inaccurate claims.</div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">🧠</div>
+      <div class="skill-name">Logical Reasoning</div>
+      <div class="skill-desc">Identifies faulty logic, unsupported conclusions, and vague argumentation in AI outputs.</div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">⚙️</div>
+      <div class="skill-name">Technical Writing</div>
+      <div class="skill-desc">Can explain code, APIs, and scientific concepts clearly — thanks to a full-stack dev background.</div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">📋</div>
+      <div class="skill-name">Guideline Adherence</div>
+      <div class="skill-desc">Follows structured evaluation rubrics consistently. QA-trained from lab and food industry roles.</div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">🎯</div>
+      <div class="skill-name">Tone &amp; Audience Calibration</div>
+      <div class="skill-desc">Adjusts complexity, formality, and style for different contexts — beginner, expert, or general audience.</div>
+    </div>
+  </div>
+</section>
+
+<!-- APPROACH -->
+<section id="approach">
+  <div class="section-header">
+    <span class="section-label">03</span>
+    <h2 class="section-title">How I evaluate AI responses</h2>
+  </div>
+  <div class="approach-grid">
+    <div class="approach-card">
+      <div class="approach-num">Step 01</div>
+      <div class="approach-title">Identify the failure mode</div>
+      <div class="approach-desc">Is the response inaccurate, vague, logically inconsistent, or simply unhelpful? I name the specific problem before rewriting.</div>
+    </div>
+    <div class="approach-card">
+      <div class="approach-num">Step 02</div>
+      <div class="approach-title">Verify facts independently</div>
+      <div class="approach-desc">Scientific and technical claims are cross-checked. I never assume the AI is correct — especially on nuanced topics.</div>
+    </div>
+    <div class="approach-card">
+      <div class="approach-num">Step 03</div>
+      <div class="approach-title">Rewrite with structure</div>
+      <div class="approach-desc">New responses are logically ordered, appropriately toned, and reflect honest complexity where it exists.</div>
+    </div>
+    <div class="approach-card">
+      <div class="approach-num">Step 04</div>
+      <div class="approach-title">Annotate changes</div>
+      <div class="approach-desc">I document what was wrong and why, not just what I changed — so the reasoning is traceable for QA review.</div>
+    </div>
+    <div class="approach-card">
+      <div class="approach-num">Step 05</div>
+      <div class="approach-title">Consistency check</div>
+      <div class="approach-desc">The final response is tested against the original prompt: does it fully answer the question without adding new errors?</div>
+    </div>
+    <div class="approach-card">
+      <div class="approach-num">Step 06</div>
+      <div class="approach-title">Guideline alignment</div>
+      <div class="approach-desc">Every rewrite is reviewed against the project's style and quality guidelines before submission.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-header">
+    <span class="section-label">04</span>
+    <h2 class="section-title">About Gloria</h2>
+  </div>
+  <div class="about-grid">
+    <div>
+      <p class="about-text">
+        I'm a <strong>writer, full-stack developer, and biology graduate</strong> based in Lagos, Nigeria. My work sits at the intersection of language precision and analytical thinking — which makes AI evaluation a natural fit.<br><br>
+        My science background means I approach content with a <strong>researcher's instinct</strong>: question assumptions, verify claims, and reason from evidence. My development experience gives me the ability to handle <strong>technical topics</strong> with confidence and clarity.<br><br>
+        I've evaluated AI outputs, rewritten ambiguous responses, and applied structured quality standards — and I bring that same rigour to every task I work on.
+      </p>
+    </div>
+    <div class="about-stats">
+      <div class="stat-row">
+        <div class="stat-val">C2</div>
+        <div class="stat-label">English proficiency — advanced written and spoken fluency</div>
+      </div>
+      <div class="stat-row">
+        <div class="stat-val">BSc</div>
+        <div class="stat-label">Microbiology &amp; Industrial Biotechnology — Caleb University</div>
+      </div>
+      <div class="stat-row">
+        <div class="stat-val">2+</div>
+        <div class="stat-label">Years writing, editing, and evaluating content across formats</div>
+      </div>
+      <div class="stat-row">
+        <div class="stat-val">Full</div>
+        <div class="stat-label">Stack developer — translates tech complexity into plain English</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  Gloria Aguedu · Lagos, Nigeria · <a href="mailto:uchechukwugloria44@gmail.com">uchechukwugloria44@gmail.com</a> · +234 802 358 5979
+</footer>
+
+<script>
+function showTab(name) {
+  document.querySelectorAll('.ba-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('panel-' + name).classList.add('active');
+  event.target.classList.add('active');
+}
+</script>
+</body>
+</html>
